@@ -1,0 +1,755 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>LUMINOUS | Mobile Legends Team</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #080808;
+  --card: #111111;
+  --gold: #d6b56d;
+  --white: #f5f5f5;
+  --muted: #999;
+  --border: rgba(214,181,109,.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+nav {
+  height: 75px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8,8,8,.94);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid #242424;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.logo span { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  font-size: 12px;
+  color: #bbb;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+.nav-btn {
+  padding: 12px 20px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.nav-btn:hover {
+  background: var(--gold);
+  color: #000;
+}
+
+.hero {
+  min-height: 650px;
+  padding: 110px 8% 100px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 80% 45%, rgba(214,181,109,.12), transparent 40%),
+    linear-gradient(110deg,#080808 45%,#14110a);
+}
+
+.hero::after {
+  content: "L";
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: clamp(300px,45vw,600px);
+  font-weight: 900;
+  color: rgba(214,181,109,.035);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+}
+
+.tag {
+  display: inline-block;
+  border: 1px solid var(--border);
+  color: var(--gold);
+  padding: 9px 15px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  font-size: clamp(55px,9vw,105px);
+  font-weight: 900;
+  letter-spacing: -6px;
+  line-height: .95;
+}
+
+.hero h1 span {
+  color: var(--gold);
+}
+
+.hero p {
+  margin-top: 28px;
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 480px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  margin-top: 35px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 24px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  border: 1px solid var(--gold);
+  transition: .3s;
+  cursor: pointer;
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: #080808;
+}
+
+.btn-gold:hover {
+  background: #f0d394;
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  color: var(--gold);
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background: var(--gold);
+  color: #000;
+}
+
+.hero-bottom {
+  display: flex;
+  gap: 45px;
+  margin-top: 65px;
+  padding-top: 25px;
+  border-top: 1px solid #292929;
+}
+
+.hero-bottom strong {
+  display: block;
+  font-size: 20px;
+  color: var(--gold);
+}
+
+.hero-bottom small {
+  color: #888;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+section {
+  padding: 95px 8%;
+}
+
+.section-heading {
+  margin-bottom: 45px;
+}
+
+.section-heading small {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.section-heading h2 {
+  font-size: clamp(30px,5vw,48px);
+  margin-top: 13px;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.about {
+  background: #0d0d0d;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.about-card {
+  padding: 30px;
+  background: var(--card);
+  border: 1px solid #252525;
+  transition: .3s;
+}
+
+.about-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-5px);
+}
+
+.about-card .number {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.about-card h3 {
+  margin: 22px 0 12px;
+  font-size: 18px;
+}
+
+.about-card p {
+  color: #929292;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.registration {
+  background:
+    radial-gradient(ellipse at 50% 100%,rgba(214,181,109,.06),transparent 55%);
+}
+
+.form-container {
+  max-width: 800px;
+  margin: auto;
+  background: #101010;
+  border: 1px solid var(--border);
+  padding: 40px;
+}
+
+.form-top {
+  padding-bottom: 25px;
+  border-bottom: 1px solid #292929;
+  margin-bottom: 30px;
+}
+
+.form-top h3 {
+  font-size: 23px;
+}
+
+.form-top p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 10px;
+  line-height: 1.7;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.field.full {
+  grid-column: 1/-1;
+}
+
+label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #ccc;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 15px;
+  background: #090909;
+  border: 1px solid #303030;
+  outline: none;
+  color: white;
+  font-family: inherit;
+  font-size: 12px;
+  border-radius: 0;
+  transition: .3s;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--gold);
+}
+
+select option { background: #111; }
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.form-submit {
+  width: 100%;
+  margin-top: 28px;
+}
+
+.note {
+  color: #777;
+  font-size: 10px;
+  line-height: 1.8;
+  margin-top: 15px;
+  text-align: center;
+}
+
+.status {
+  display: none;
+  padding: 15px;
+  margin-top: 20px;
+  background: rgba(214,181,109,.08);
+  border: 1px solid var(--border);
+  color: var(--gold);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.whatsapp-section {
+  background: #0d0d0d;
+  text-align: center;
+}
+
+.whatsapp-box {
+  max-width: 700px;
+  margin: auto;
+  padding: 55px 30px;
+  border: 1px solid var(--border);
+  background: linear-gradient(145deg,#14120d,#0a0a0a);
+}
+
+.whatsapp-box h2 {
+  font-size: clamp(28px,5vw,42px);
+  letter-spacing: -2px;
+}
+
+.whatsapp-box p {
+  color: #999;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 18px auto 30px;
+  max-width: 460px;
+}
+
+footer {
+  padding: 35px 8%;
+  border-top: 1px solid #252525;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+footer p {
+  color: #777;
+  font-size: 10px;
+}
+
+footer strong {
+  letter-spacing: 3px;
+  font-size: 15px;
+}
+
+footer strong span { color: var(--gold); }
+
+@media(max-width:700px) {
+  nav { padding: 0 5%; }
+  .nav-links { gap: 13px; }
+  .nav-links a:not(.nav-btn) { display: none; }
+  .hero { padding: 100px 6%; min-height: 620px; }
+  .hero h1 { letter-spacing: -4px; }
+  section { padding: 75px 6%; }
+  .about-grid { grid-template-columns: 1fr; }
+  .form-container { padding: 25px 18px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .field.full { grid-column: auto; }
+  .hero-bottom { gap: 25px; }
+  .hero-bottom strong { font-size: 17px; }
+  footer { padding: 30px 6%; }
+}
+
+@media(max-width:380px) {
+  .hero-buttons .btn { width: 100%; }
+  .hero-bottom { gap: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#" class="logo">LUMI<span>NOUS</span></a>
+
+  <div class="nav-links">
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#register">REGISTER</a>
+    <a href="#community" class="nav-btn">JOIN US ↗</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="hero-content">
+    <div class="tag">MOBILE LEGENDS • ESPORTS TEAM</div>
+
+    <h1>
+      WE ARE<br>
+      <span>LUMINOUS.</span>
+    </h1>
+
+    <p>
+      More than just a team. We are a community built
+      on teamwork, discipline, and ambition.
+      Your journey to become a better player starts here.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#register" class="btn btn-gold">
+        REGISTER NOW ↗
+      </a>
+
+      <a href="#about" class="btn btn-outline">
+        DISCOVER MORE
+      </a>
+    </div>
+
+    <div class="hero-bottom">
+      <div>
+        <strong>MLBB</strong>
+        <small>GAME</small>
+      </div>
+      <div>
+        <strong>5V5</strong>
+        <small>COMPETITIVE</small>
+      </div>
+      <div>
+        <strong>ONE</strong>
+        <small>TEAM SPIRIT</small>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-heading">
+    <small>WHO WE ARE</small>
+    <h2>BUILT TOGETHER.</h2>
+    <p>
+      Luminous is looking for dedicated players who want
+      to grow, improve, and compete together.
+    </p>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-card">
+      <div class="number">01 / TEAMWORK</div>
+      <h3>Play As One</h3>
+      <p>
+        Kerja sama dan komunikasi menjadi dasar
+        kekuatan sebuah tim.
+      </p>
+    </div>
+
+    <div class="about-card">
+      <div class="number">02 / DISCIPLINE</div>
+      <h3>Stay Consistent</h3>
+      <p>
+        Kami mencari pemain yang disiplin,
+        bertanggung jawab, dan aktif.
+      </p>
+    </div>
+
+    <div class="about-card">
+      <div class="number">03 / GROWTH</div>
+      <h3>Keep Improving</h3>
+      <p>
+        Berkembang bersama, belajar dari kekalahan,
+        dan membangun kemenangan.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section class="registration" id="register">
+  <div class="section-heading">
+    <small>JOIN THE SQUAD</small>
+    <h2>PLAYER REGISTRATION.</h2>
+    <p>
+      Isi formulir berikut dengan data yang benar
+      untuk mendaftar sebagai bagian dari Luminous.
+    </p>
+  </div>
+
+  <div class="form-container">
+    <div class="form-top">
+      <h3>Registration Form</h3>
+      <p>
+        LUMINOUS MLBB TEAM — PLAYER APPLICATION
+        <br>
+        Pastikan semua informasi sudah benar.
+      </p>
+    </div>
+
+    <form id="registerForm">
+      <div class="form-grid">
+
+        <div class="field">
+          <label>NAMA LENGKAP *</label>
+          <input type="text" id="name"
+            placeholder="Masukkan nama kamu" required>
+        </div>
+
+        <div class="field">
+          <label>USERNAME MLBB *</label>
+          <input type="text" id="username"
+            placeholder="Nickname in-game" required>
+        </div>
+
+        <div class="field">
+          <label>GAME ID *</label>
+          <input type="text" id="gameid"
+            placeholder="Contoh: 123456789" required>
+        </div>
+
+        <div class="field">
+          <label>SERVER ID *</label>
+          <input type="text" id="server"
+            placeholder="Contoh: 1234" required>
+        </div>
+
+        <div class="field">
+          <label>ROLE UTAMA *</label>
+          <select id="role" required>
+            <option value="">Pilih role</option>
+            <option>EXP Lane</option>
+            <option>Gold Lane</option>
+            <option>Mid Lane</option>
+            <option>Roamer</option>
+            <option>Jungler</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>RANK TERTINGGI *</label>
+          <select id="rank" required>
+            <option value="">Pilih rank</option>
+            <option>Warrior</option>
+            <option>Elite</option>
+            <option>Master</option>
+            <option>Grandmaster</option>
+            <option>Epic</option>
+            <option>Legend</option>
+            <option>Mythic</option>
+            <option>Mythical Honor</option>
+            <option>Mythical Glory</option>
+            <option>Mythical Immortal</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>WIN RATE (%)</label>
+          <input type="number" id="winrate"
+            min="0" max="100" placeholder="Contoh: 65">
+        </div>
+
+        <div class="field">
+          <label>HERO ANDALAN</label>
+          <input type="text" id="hero"
+            placeholder="Contoh: Ling, Fanny, Chou">
+        </div>
+
+        <div class="field full">
+          <label>PENGALAMAN BERMAIN / ALASAN BERGABUNG</label>
+          <textarea id="experience"
+            placeholder="Ceritakan sedikit tentang pengalaman kamu..."></textarea>
+        </div>
+
+      </div>
+
+      <button type="submit" class="btn btn-gold form-submit">
+        SALIN DATA PENDAFTARAN ↗
+      </button>
+
+      <div class="status" id="status"></div>
+
+      <p class="note">
+        Dengan mendaftar, kamu menyatakan bahwa data yang
+        diberikan adalah benar. Data akan disalin ke clipboard
+        untuk dikirim kepada admin.
+      </p>
+    </form>
+  </div>
+</section>
+
+<!-- WHATSAPP -->
+<section class="whatsapp-section" id="community">
+  <div class="whatsapp-box">
+    <div class="tag">LUMINOUS COMMUNITY</div>
+
+    <h2>READY TO JOIN US?</h2>
+
+    <p>
+      Sudah mengisi formulir? Salin data pendaftaran kamu,
+      kemudian bergabung ke grup WhatsApp Luminous untuk
+      melanjutkan proses pendaftaran.
+    </p>
+
+    <a
+      href="https://chat.whatsapp.com/FszfLLvXGbz5ePGRDskbbJ?s=cl&p=a&iam=2"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn-gold">
+      JOIN WHATSAPP GROUP ↗
+    </a>
+  </div>
+</section>
+
+<footer>
+  <strong>LUMI<span>NOUS</span></strong>
+  <p>© 2026 LUMINOUS MLBB TEAM. ALL RIGHTS RESERVED.</p>
+  <p>BUILT WITH PURPOSE.</p>
+</footer>
+
+<script>
+const form = document.getElementById('registerForm');
+const statusBox = document.getElementById('status');
+
+form.addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const data = {
+    nama: document.getElementById('name').value.trim(),
+    username: document.getElementById('username').value.trim(),
+    gameid: document.getElementById('gameid').value.trim(),
+    server: document.getElementById('server').value.trim(),
+    role: document.getElementById('role').value,
+    rank: document.getElementById('rank').value,
+    winrate: document.getElementById('winrate').value || '-',
+    hero: document.getElementById('hero').value.trim() || '-',
+    pengalaman: document.getElementById('experience').value.trim() || '-'
+  };
+
+  const registration = `
+━━━━━━━━━━━━━━━━━━━━
+       LUMINOUS MLBB TEAM
+       PLAYER REGISTRATION
+━━━━━━━━━━━━━━━━━━━━
+
+Nama          : ${data.nama}
+Username      : ${data.username}
+Game ID       : ${data.gameid}
+Server ID     : ${data.server}
+
+Role          : ${data.role}
+Rank          : ${data.rank}
+Win Rate      : ${data.winrate}%
+Hero Andalan  : ${data.hero}
+
+Pengalaman:
+${data.pengalaman}
+
+━━━━━━━━━━━━━━━━━━━━
+     LUMINOUS TEAM
+━━━━━━━━━━━━━━━━━━━━
+`;
+
+  try {
+    if (!navigator.clipboard) {
+      throw new Error('Clipboard tidak tersedia');
+    }
+
+    await navigator.clipboard.writeText(registration);
+
+    statusBox.style.display = 'block';
+    statusBox.innerHTML =
+      '✓ DATA BERHASIL DISALIN!<br>' +
+      'Silakan buka grup WhatsApp dan kirim data pendaftaran kamu.';
+
+    const button = form.querySelector('button');
+    button.textContent = '✓ DATA BERHASIL DISALIN';
+
+  } catch (error) {
+    statusBox.style.display = 'block';
+    statusBox.textContent =
+      'Clipboard tidak tersedia. Silakan gunakan browser HTTPS atau salin data secara manual.';
+
+    console.error(error);
+  }
+});
+</script>
+
+</body>
+</html>
